@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict QE0wF8JJJv6wmMoi32gLbevufnVKQDhdY7jOxmwfNUXY3dj6BY3AACayrImuQMe
+-- \restrict hbgF61RAKTrzKEgme9sAWIW5YDDtpEdOCjg4QW5uY2hDyETbKFp9CoI0wsZ9JGN
 
 -- Dumped from database version 15.8
 -- Dumped by pg_dump version 17.12
@@ -2877,7 +2877,15 @@ c8cda754-a623-4f65-8640-1c9114ab38bd	bc7b3d31-990b-4f1e-975d-f2bf9605f160	2026-0
 -- Data for Name: buckets; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id", "type") FROM stdin;
+COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id", "type", "versioning_status", "lifecycle_configuration", "lifecycle_configuration_generation") FROM stdin;
+\.
+
+
+--
+-- Data for Name: bucket_lifecycle_states; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."bucket_lifecycle_states" ("bucket_id", "generation", "next_run_at", "claim_id", "claim_until", "continuation", "last_started_at", "last_completed_at", "last_success_at", "last_result", "failure_count", "last_error", "updated_at") FROM stdin;
 \.
 
 
@@ -2890,10 +2898,18 @@ COPY "storage"."buckets_analytics" ("name", "type", "format", "created_at", "upd
 
 
 --
+-- Data for Name: lifecycle_abandoned_artifacts; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."lifecycle_abandoned_artifacts" ("bucket_id", "key", "name", "version", "attempted_at") FROM stdin;
+\.
+
+
+--
 -- Data for Name: objects; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."objects" ("id", "bucket_id", "name", "owner", "created_at", "updated_at", "last_accessed_at", "metadata", "version", "owner_id", "user_metadata") FROM stdin;
+COPY "storage"."objects" ("id", "bucket_id", "name", "owner", "created_at", "updated_at", "last_accessed_at", "metadata", "version", "owner_id", "user_metadata", "archived_at", "is_delete_marker", "is_versioned") FROM stdin;
 \.
 
 
@@ -2924,6 +2940,6 @@ SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 926, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict QE0wF8JJJv6wmMoi32gLbevufnVKQDhdY7jOxmwfNUXY3dj6BY3AACayrImuQMe
+-- \unrestrict hbgF61RAKTrzKEgme9sAWIW5YDDtpEdOCjg4QW5uY2hDyETbKFp9CoI0wsZ9JGN
 
 RESET ALL;
